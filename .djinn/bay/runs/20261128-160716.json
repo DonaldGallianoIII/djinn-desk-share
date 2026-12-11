@@ -1,0 +1,109 @@
+{
+  "format": "bay-run/1",
+  "id": "20261128-160716",
+  "started_at": "2026-11-28T16:07:16.960Z",
+  "stopped_at": "2026-11-28T16:07:20.320Z",
+  "runner": "local",
+  "dry_run": false,
+  "base": {
+    "ref": "HEAD",
+    "commit": "972eb42ab99b493c41d48181c89297d99697f7e8"
+  },
+  "runner_record": {
+    "runner": "local",
+    "cap": "systemd",
+    "slots": 4,
+    "started_at": "2026-11-28T16:07:17.287Z",
+    "stopped_at": "2026-11-28T16:07:20.297Z",
+    "dollars": 0
+  },
+  "merge": null,
+  "targets": [
+    {
+      "id": "tip",
+      "kind": "tip",
+      "lane": null,
+      "ref": "HEAD",
+      "commit": "972eb42ab99b493c41d48181c89297d99697f7e8",
+      "selected": 4,
+      "skipped": 11,
+      "changed_files": [],
+      "counts": {
+        "pass": 4,
+        "fail": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "tests": [
+    {
+      "test": "tests/bay-cli.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 2742,
+      "reason": "test_file_changed",
+      "why": "test file changed: tests/bay-cli.test.mjs",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-tab.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 289,
+      "reason": "dep_changed",
+      "why": "dep changed: desk/server/bay.mjs",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/desk-server.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 662,
+      "reason": "dep_changed",
+      "why": "dep changed: desk/server/bay.mjs",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/team.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 262,
+      "reason": "dep_changed",
+      "why": "dep changed: desk/server/bay.mjs",
+      "merge_failure": false,
+      "message": ""
+    }
+  ],
+  "totals": {
+    "known": 15,
+    "selected": 4,
+    "pass": 4,
+    "fail": 0,
+    "error": 0,
+    "skipped_results": 0,
+    "not_selected": 11,
+    "merge_failures": 0
+  },
+  "estimate": "local: 0 minutes on 4 slots, no charge the Desk can see",
+  "guard": {
+    "tripped": false,
+    "why": null,
+    "accepted_by": null
+  }
+}

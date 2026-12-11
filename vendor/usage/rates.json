@@ -1,0 +1,122 @@
+{
+ "_about": "USD per million tokens, list price. Source: platform.claude.com/docs/en/about-claude/pricing, read 2026-09-12. Matched by model id prefix, first match wins, so keep specific ids first. Read by vendor/usage/token_report.py and desk/server/worklog-join.mjs (moved out of the script by Djinn Desk, 2026-11-22, so both use one table). The fable-5-2, mythos-5-2, opus-5-5 and sonnet-5-5 rows were added 2026-11-28 from Anthropic's published model table (input, output, cache read); their cache write rates use the standard 1.25x (5 minute) and 2x (1 hour) of input.",
+ "rates": [
+  {
+   "prefix": "claude-fable-5-2",
+   "in": 8.0,
+   "out": 40.0,
+   "w5m": 10.0,
+   "w1h": 16.0,
+   "read": 0.2
+  },
+  {
+   "prefix": "claude-mythos-5-2",
+   "in": 8.0,
+   "out": 40.0,
+   "w5m": 10.0,
+   "w1h": 16.0,
+   "read": 0.2
+  },
+  {
+   "prefix": "claude-opus-5-5",
+   "in": 4.0,
+   "out": 20.0,
+   "w5m": 5.0,
+   "w1h": 8.0,
+   "read": 0.2
+  },
+  {
+   "prefix": "claude-sonnet-5-5",
+   "in": 2.0,
+   "out": 10.0,
+   "w5m": 2.5,
+   "w1h": 4.0,
+   "read": 0.1
+  },
+  {
+   "prefix": "claude-fable-5-1",
+   "in": 10.0,
+   "out": 50.0,
+   "w5m": 12.5,
+   "w1h": 20.0,
+   "read": 0.25
+  },
+  {
+   "prefix": "claude-mythos-5-1",
+   "in": 10.0,
+   "out": 50.0,
+   "w5m": 12.5,
+   "w1h": 20.0,
+   "read": 0.25
+  },
+  {
+   "prefix": "claude-fable-5",
+   "in": 10.0,
+   "out": 50.0,
+   "w5m": 12.5,
+   "w1h": 20.0,
+   "read": 1.0
+  },
+  {
+   "prefix": "claude-opus-4-1",
+   "in": 15.0,
+   "out": 75.0,
+   "w5m": 18.75,
+   "w1h": 30.0,
+   "read": 1.5
+  },
+  {
+   "prefix": "claude-opus-4",
+   "in": 5.0,
+   "out": 25.0,
+   "w5m": 6.25,
+   "w1h": 10.0,
+   "read": 0.5
+  },
+  {
+   "prefix": "claude-opus-5",
+   "in": 5.0,
+   "out": 25.0,
+   "w5m": 6.25,
+   "w1h": 10.0,
+   "read": 0.5
+  },
+  {
+   "prefix": "claude-sonnet-5",
+   "in": 2.0,
+   "out": 10.0,
+   "w5m": 2.5,
+   "w1h": 4.0,
+   "read": 0.2
+  },
+  {
+   "prefix": "claude-sonnet-4",
+   "in": 3.0,
+   "out": 15.0,
+   "w5m": 3.75,
+   "w1h": 6.0,
+   "read": 0.3
+  },
+  {
+   "prefix": "claude-haiku-5",
+   "unknown": true,
+   "why": "Haiku 5.5 is priced by prompt length (up to 100K tokens and over), which this table cannot express, and no 1 hour cache write rate was found. Checked platform.claude.com/docs/en/about-claude/pricing on 2026-11-22. Counted as unpriced, never as $0."
+  },
+  {
+   "prefix": "claude-haiku-4-5",
+   "in": 1.0,
+   "out": 5.0,
+   "w5m": 1.25,
+   "w1h": 2.0,
+   "read": 0.1
+  },
+  {
+   "prefix": "claude-haiku-3-5",
+   "in": 0.8,
+   "out": 4.0,
+   "w5m": 1.0,
+   "w1h": 1.6,
+   "read": 0.08
+  }
+ ]
+}

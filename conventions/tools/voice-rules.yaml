@@ -1,0 +1,221 @@
+# Voice rules. The single place the rules live.
+#
+# Enforced by tools/check_voice.py. Copy both files into a project together.
+# Add to these lists freely. Put the reason, and the catch that earned the
+# entry, in the commit message.
+
+# Characters that must never appear in prose. The em dash and en dash are the
+# strongest tell that a machine wrote something, and they are banned outright.
+# A team that turns the dash rule off deletes the first two entries and says
+# so in its CLAUDE.md. Written as escapes so this file stays readable in any
+# editor and passes its own character check.
+banned_characters:
+  "\u2014": "em dash. Use a period, a colon, a comma, or parentheses."
+  "\u2013": "en dash. Write ranges as '20 to 40', not '20-40'."
+  "\u2026": "ellipsis character. Type three periods if you truly need them."
+  "\u00a0": "non-breaking space. Use a normal space."
+  "\u2018": "curly quote. Use a straight apostrophe."
+  "\u2019": "curly quote. Use a straight apostrophe."
+  "\u201c": "curly quote. Use straight quotes."
+  "\u201d": "curly quote. Use straight quotes."
+
+# Phrases that read as machine-generated. Matched case-insensitively on word
+# boundaries. Keep the reason short; it is printed when the check fails.
+banned_phrases:
+  # Borrowed metaphor. Literal teeth (dental software, a gear) are fine; the
+  # phrases below are the metaphor.
+  "has teeth": "Say what actually happens. It is logged, it is enforced, it fails the build."
+  "have teeth": "Say what actually happens."
+  "had teeth": "Say what actually happened."
+  "with teeth": "Say what actually happens."
+  "teeth in it": "Say what actually happens."
+  "give it teeth": "Say what actually happens."
+  "gives it teeth": "Say what actually happens."
+  "gave it teeth": "Say what actually happened."
+
+  # ---------------------------------------------------------------------
+  # The self-blame family. State what happened. "I am behind" IS the
+  # ownership; adding "and that is on me" says it twice and the second time
+  # is the tell. "I am sorry" once, only where there is a real cost to a real
+  # person.
+  # ---------------------------------------------------------------------
+  "that is on me": "State what happened. Do not append a clause accepting blame."
+  "that's on me": "State what happened."
+  "this is on me": "State what happened."
+  "my apologies": "State what happened."
+  "i take full responsibility": "State what happened."
+  "i dropped the ball": "State what happened."
+  "mea culpa": "State what happened."
+
+  # Filler openers and connectives
+  "it's important to note": "Say the thing. If it were not important you would have cut it."
+  "it is important to note": "Say the thing."
+  "it's worth noting": "Then note it."
+  "it is worth noting": "Then note it."
+  "it should be noted": "Then note it."
+  "when it comes to": "Cut it. 'When it comes to billing' is just 'in billing'."
+  "in terms of": "Usually deletable."
+  "furthermore": "Sounds like a term paper. Start the sentence."
+  "moreover": "Sounds like a term paper."
+  "in conclusion": "They can see it is the end."
+  "at the end of the day": "Filler."
+  "that being said": "Use 'but' or 'still'."
+  "needless to say": "Then do not say it."
+  "as we all know": "Condescending, and often false."
+
+  # Marketing register
+  "delve": "Use 'look at', 'dig into', or just say what happens."
+  "dive into": "Use 'look at' or 'start with'."
+  "deep dive": "Use 'detail' or name the topic."
+  "tapestry": "No."
+  "a testament to": "Just state the evidence."
+  "unlock": "Sales language."
+  "unleash": "Sales language."
+  "elevate": "Sales language."
+  "seamless": "Say what actually happens instead."
+  "cutting-edge": "Say the year or the specific technique."
+  "state-of-the-art": "Say the specific technique."
+  "game-changer": "Say what changed."
+  "revolutionize": "Overclaim."
+  "harness the power": "No."
+  "embark": "Use 'start'."
+  "navigating the": "Use 'handling' or name the task."
+  "in today's": "Dated the moment you write it."
+  "fast-paced world": "No."
+  "realm of": "Use 'in' or name the field."
+  "the world of": "Use 'in' or name the field."
+  "plays a vital role": "Say what it does."
+  "plays a crucial role": "Say what it does."
+  "pivotal role": "Say what it does."
+
+  # Hedging that weakens explanatory prose
+  "arguably": "Either argue it or drop it."
+  "somewhat": "Give the number or cut it."
+  "quite simply": "Then say it simply."
+  "essentially": "Usually deletable."
+  "basically": "Usually deletable."
+
+  # Structural tells
+  "not only": "The 'not only X but also Y' frame is a machine tell. Split it."
+  "more than just": "Machine tell. Say what it is."
+  "isn't just": "Machine tell. Say what it is."
+  "is not just": "Machine tell. Say what it is."
+
+  # ---------------------------------------------------------------------
+  # Trailers and intensifiers. They share a shape: each announces that a
+  # point is about to be significant instead of making the point. A good
+  # writer says the thing and lets the reader decide it mattered. A model
+  # writes the trailer first.
+  # ---------------------------------------------------------------------
+  "here is why that matters": "Announcing a point instead of making it. Say the thing."
+  "here's why that matters": "Say the thing."
+  "and here is why": "Announcing a point instead of making it."
+  "and here's why": "Announcing a point instead of making it."
+  "this is important because": "If it is important, the sentence should show that on its own."
+  "and this is important": "Announcing importance. Cut to the point."
+  "this is where it catches you": "Bot cadence. Name what goes wrong."
+  "this is where it trips you up": "Bot cadence. Name what goes wrong."
+  "where it trips you up": "Bot cadence. Name what goes wrong."
+  "where it catches you": "Bot cadence. Name what goes wrong."
+  "and honestly": "Discourse marker. Everything else you wrote was honest too."
+  "but honestly": "Discourse marker."
+  "honestly, it": "Discourse marker."
+  "quite honestly": "Discourse marker."
+  "this is genuinely": "Intensifier standing in for evidence. Give the evidence."
+  "it is genuinely": "Intensifier standing in for evidence."
+  "it's genuinely": "Intensifier standing in for evidence."
+  "genuinely a": "Intensifier standing in for evidence."
+
+  # ---------------------------------------------------------------------
+  # Habit phrases. None of these is wrong in isolation. The tell is the
+  # frequency: a person does not reach for the same ten connectives across
+  # every subject they write about, and a model does. One repo held eight
+  # uses of "load bearing", all written by an agent.
+  # ---------------------------------------------------------------------
+  "load bearing": "A model habit. Say what the thing actually holds up."
+  "load-bearing": "Same. Say what it holds up."
+  "at its core": "Definition filler. Just define it."
+  "it's important to remember": "If they need to remember it, the sentence should earn that."
+  "it is important to remember": "If they need to remember it, the sentence should earn that."
+  "the good news is": "Reassurance scaffolding. State the fact."
+  "ever-evolving": "Says nothing and dates instantly."
+  "ever evolving": "Says nothing and dates instantly."
+  "multifaceted": "Use 'complicated' or name the sides."
+  "nuanced": "Use 'complicated', 'layered', or say what the exception is."
+  "pivotal": "Use 'key' or say what turned."
+  "many perspectives": "Hedging frame. Take the position or name who disagrees."
+  "it depends on your situation": "Then say which situations. 'It depends' with no branches is evasion."
+
+  "let's explore": "Just start."
+  "let us explore": "Just start."
+  "buckle up": "No."
+
+# ---------------------------------------------------------------------------
+# Spoken register
+# ---------------------------------------------------------------------------
+# Dictated notes and chat carry slang and profanity that do not belong in
+# written work. The job is to keep the MEANING and change the register. Do not
+# flatten the sentence into nothing because a phrase in it was informal.
+#
+# A curated list. Slang cannot be detected by rule, and a check that fires on
+# correct text gets switched off.
+banned_slang:
+  "lmfao": "Dictation artifact."
+  "lmao": "Dictation artifact."
+  "lol": "Dictation artifact."
+  "gonna": "Going to."
+  "wanna": "Want to."
+  "gotta": "Have to."
+  "ain't": "Spoken register."
+  "y'all": "Spoken register. 'You' or 'everyone'."
+  "dude": "Spoken register."
+  "legit": "Spoken register. Say what makes it valid, or cut it."
+  "sucks": "Spoken register. Say what is wrong with it."
+  "screwed": "Spoken register."
+  "crap": "Spoken register."
+  "damn": "Profanity."
+  "hell": "Profanity in most uses. Rewrite the sentence."
+  "shit": "Profanity."
+  "fuck": "Profanity."
+  "ass": "Profanity."
+  "pissed": "Profanity."
+
+# Files that quote the banned phrases or slang in order to document them.
+# Their characters are still checked; only phrase and slang matching is
+# skipped. Entries match a bare filename or a path suffix; an entry ending in
+# a slash matches a folder. Prefer the path form so an exemption stays narrow.
+phrase_check_exempt:
+  - CLAUDE.md
+  - voice/VOICE.md
+  - docs/VOICE.md
+  - tools/README.md
+  # Add a project's verbatim-record folders here (research transcripts,
+  # browser session dumps). Characters are still checked: an em dash in a
+  # transcript still fails.
+
+# Words allowed despite looking like the banned list above. Checked first.
+# Domain terms win over style rules every time.
+allowed_exceptions:
+  - "central"       # central bank, central processing, not 'central role'
+  - "critical"      # critical path, critical section are real terms
+  - "vital"         # vital records, vital statistics
+
+# Soft warnings. Reported but do not fail the check.
+warn_phrases:
+  "very": "Usually a weaker word than the one you meant."
+  "really": "Usually deletable in written material."
+  "utilize": "Use 'use'."
+  "leverage": "Use 'use' unless you mean financial leverage."
+  "robust": "Say what it withstands."
+  "comprehensive": "Say what it covers."
+  "additionally": "Often a sign the sentence order is wrong."
+  # Bare forms of the marker words. The marker constructions above are hard
+  # failures. These warn because the same words have real work to do: "this
+  # call fails honestly, with an error" is a true statement, not a tell.
+  "honestly": "As a discourse marker it is a tell. As a real claim, keep it."
+  "genuinely": "Usually an intensifier standing in for evidence."
+  # "This is where the cache stops helping" can be a good sentence. The tell
+  # is using it as a section hinge.
+  "this is where": "Fine once. A tell when it opens sections."
+  "ultimately": "Often a wrap-up reflex. Check whether the sentence needs it."
+  "i own that": "Self-blame family. Usually cut; the statement of what happened is the ownership."

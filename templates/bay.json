@@ -1,0 +1,48 @@
+{
+  "//": "Test Bay config. Copy to .djinn/bay.json in your repo and edit. Any key starting with // is a comment and is ignored. Unknown keys are errors, so typos fail loudly. Rules: conventions/workflow/TEST-BAY.md.",
+  "version": 1,
+
+  "// static_checks": "What a lane runs instead of tests. Cheap, no test runner.",
+  "static_checks": ["ruff check .", "npx tsc --noEmit"],
+
+  "// groups": "Test commands per group. {tests} stands for the selected test ids. adapter is pytest or node: how the files each test touched are recorded. paths are globs of the group's test files.",
+  "groups": {
+    "py": { "command": "python3 -m pytest -p pytest_bay {tests}", "adapter": "pytest", "paths": ["tests/**/test_*.py"] },
+    "node": { "command": "node --test {tests}", "adapter": "node", "paths": ["tests/**/*.test.mjs"] }
+  },
+
+  "// setup": "A script run once on the runner before any test (install, migrate), or null.",
+  "setup": null,
+
+  "// global_inputs": "Files a test can depend on without touching them in its own process. A change to one re-runs the groups listed; * means every group.",
+  "global_inputs": {
+    "migrations/**": ["py"],
+    "**/conftest.py": ["py"],
+    "requirements*.txt": ["py"],
+    "package-lock.json": ["node"],
+    "Dockerfile": ["*"]
+  },
+
+  "// age_check": "Re-run a passing test whose last pass is older than days, at most max_share of a batch. false turns it off.",
+  "age_check": { "days": 30, "max_share": 0.02 },
+
+  "// guard": "A batch over max_share of known tests is close to the full suite: the coordinator shows why and asks again.",
+  "guard": { "max_share": 0.6 },
+
+  "// runners": "local is always there. Delete ssh or gcp-spot if you do not use them. Put a real ssh host in .djinn/bay.local.json (git-ignored), not in this committed file.",
+  "runners": {
+    "local": { "slots": 4, "memory_max": "3G", "startup_minutes": 0 },
+    "ssh": { "host": "build-box", "slots": 16, "startup_minutes": 0.5 },
+    "gcp-spot": {
+      "// gcp-spot": "hourly_usd is copied by hand from the pricing page; the estimate never looks up a live price. max_run_hours is Google's own hard stop: the box deletes itself after it. max_dollars 0 means no spend: only a dry run gets past the budget check.",
+      "machine_type": "c3d-highcpu-60",
+      "region": "us-central1",
+      "zone": "us-central1-a",
+      "slots": 60,
+      "hourly_usd": 0.6,
+      "max_dollars": 5,
+      "max_run_hours": 3,
+      "startup_minutes": 3
+    }
+  }
+}

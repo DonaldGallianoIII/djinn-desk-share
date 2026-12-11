@@ -1,0 +1,252 @@
+{
+  "format": "bay-run/1",
+  "id": "20261128-154613",
+  "started_at": "2026-11-28T15:46:13.563Z",
+  "stopped_at": "2026-11-28T15:46:24.610Z",
+  "runner": "local",
+  "dry_run": false,
+  "base": {
+    "ref": "HEAD",
+    "commit": "b77d79e7a55783d5e484960ea6c5d0dc8cf4f8e8"
+  },
+  "runner_record": {
+    "runner": "local",
+    "cap": "systemd",
+    "slots": 4,
+    "started_at": "2026-11-28T15:46:14.114Z",
+    "stopped_at": "2026-11-28T15:46:24.575Z",
+    "dollars": 0
+  },
+  "merge": null,
+  "targets": [
+    {
+      "id": "tip",
+      "kind": "tip",
+      "lane": null,
+      "ref": "HEAD",
+      "commit": "b77d79e7a55783d5e484960ea6c5d0dc8cf4f8e8",
+      "selected": 15,
+      "skipped": 0,
+      "changed_files": [],
+      "counts": {
+        "pass": 14,
+        "fail": 1,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "tests": [
+    {
+      "test": "tests/bay-cli.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 4122,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-runners.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "fail",
+      "duration_ms": 5543,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": "exit 1"
+    },
+    {
+      "test": "tests/inplan.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 110,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/team.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 244,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-config.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 124,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-tab.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 345,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/plan-format.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 139,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/worklog-join.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 155,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-ledger.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 689,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/desk-server.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 684,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/report.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 262,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/worklog.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 1954,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-node-adapter.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 794,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/inplan-mail.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 149,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/reviews.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 3708,
+      "reason": "new",
+      "why": "new",
+      "merge_failure": false,
+      "message": ""
+    }
+  ],
+  "totals": {
+    "known": 15,
+    "selected": 15,
+    "pass": 14,
+    "fail": 1,
+    "error": 0,
+    "skipped_results": 0,
+    "not_selected": 0,
+    "merge_failures": 0
+  },
+  "estimate": "local: 0.1 minutes on 4 slots, no charge the Desk can see",
+  "guard": {
+    "tripped": true,
+    "why": "tip HEAD (b77d79e): No ledger exists yet, so every test looks new. Run one test group at a time and ask the user before each one (1 groups).",
+    "accepted_by": "--group node"
+  }
+}

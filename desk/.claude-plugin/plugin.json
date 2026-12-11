@@ -1,0 +1,7 @@
+{
+  "name": "djinn-desk",
+  "version": "0.1.0+f92e695366a1",
+  "description": "Djinn Desk: a local review desk for Claude Code agents. /desk opens it. Plan review with per-step and per-file verdicts, overlap and conflict marks across agents, live edits, mailbox, docs, usage.",
+  "author": { "name": "Djinn Desk" },
+  "keywords": ["plan-review", "multi-agent", "local", "ide"]
+}

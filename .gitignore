@@ -1,0 +1,10 @@
+docs/SCRUB.md
+node_modules/
+__pycache__/
+state/
+vendor/usage/data/
+vendor/usage/html/
+vendor/usage/examples/
+release/
+# Test Bay machine settings (an ssh host name): kept out of commits and releases (desk/bay/config.mjs)
+.djinn/bay.local.json

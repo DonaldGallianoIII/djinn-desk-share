@@ -1,0 +1,59 @@
+# Djinn Relay per-project config for djinn-desk.
+# Template: djinn-relay plugin templates/config.yaml. Written 2026-11-28 by
+# Claude Opus 5.5 on the coordinator's call. Not yet reviewed by the owner.
+
+# There is no main branch yet (2026-11-28). main will be born from
+# Claude-Development-djinn-desk, so reviews pass --base until it exists.
+base_branch: main
+
+build_cmd: none
+test_cmd: none
+
+# No index yet. conventions/code/KNOWN-BUGS.md is the team-wide convention
+# doc for how to keep one, not this project's index.
+known_bugs_index: none
+
+conventions_files:
+  - conventions/CLAUDE.md
+  - conventions/code/STANDARDS.md
+  - conventions/code/WEB.md
+  - conventions/code/DOCBLOCKS.md
+  - conventions/code/ACCESSIBILITY.md
+  - conventions/workflow/TEST-BAY.md
+  - conventions/workflow/GIT.md
+
+# Hooks run on every Claude tool call; the desk server polls and serves the
+# page; the bay selects tests over every ledger entry.
+hot_paths:
+  - claude/hooks/
+  - desk/hooks/
+  - desk/server/
+  - desk/bay/select.mjs
+
+goal_doc: none
+
+deps:
+  manifests: [desk/package.json]
+  lockfiles: []
+  list_cmd: none
+  check_cmd: none
+  platform: "Node >=18.17, Python 3 stdlib, Linux / WSL2 / macOS / Windows"
+  coupled_sets: []
+  landmines: []
+
+project_notes: |
+  Djinn Desk: a Claude Code setup plus a local review desk on 127.0.0.1.
+  install.py (with install.sh / install.ps1) copies hooks, conventions and
+  the desk plugin into the user's Claude config.
+  claude/hooks/*.py are PreToolUse guards (destructive commands, deleting
+  code, git history, and guard-lane-tests.py which refuses test runners in
+  lanes). They read the tool call as JSON on stdin and block by exit code.
+  desk/ is a Node ESM package, no dependencies. desk/bin/djinn-desk.mjs is
+  the CLI; desk/server/*.mjs the HTTP server; desk/static/ the page (no
+  innerHTML rule). desk/bay/ is Test Bay: config.mjs reads .djinn/bay.json,
+  select.mjs picks tests from a coverage ledger, estimate.mjs prices
+  runners, runners/ run local, ssh and gcp-spot batches, adapters/ record
+  per-test coverage (node, pytest_bay), ledger.mjs keeps ledger.jsonl.
+  Rules the bay enforces: conventions/workflow/TEST-BAY.md. Plan:
+  docs/plans/2026-11-28-test-bay.md. vendor/ is scrubbed vendored code.
+  release/ holds untracked release check copies; ignore it.

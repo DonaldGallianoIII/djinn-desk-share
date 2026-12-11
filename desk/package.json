@@ -1,0 +1,12 @@
+{
+  "name": "djinn-desk",
+  "version": "0.1.0",
+  "description": "Djinn Desk: a local review desk for Claude Code agents. Plan review, live edits, mailbox, docs, usage.",
+  "type": "module",
+  "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
+  "bin": { "djinn-desk-server": "bin/djinn-desk.mjs" },
+  "engines": { "node": ">=18.17" },
+  "files": ["bin", "server", "static", "hooks", "commands", ".claude-plugin"],
+  "scripts": { "start": "node bin/djinn-desk.mjs start", "test": "node --test ../tests/desk-server.test.mjs ../tests/plan-format.test.mjs" }
+}

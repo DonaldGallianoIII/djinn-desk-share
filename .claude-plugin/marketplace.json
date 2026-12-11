@@ -1,0 +1,10 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "djinn-desk",
+  "description": "Djinn Desk and the djinn review relay, installed together by the Djinn Desk installer.",
+  "owner": { "name": "Djinn Desk" },
+  "plugins": [
+    { "name": "djinn-desk", "description": "The local review desk: /desk, plan review, live edits.", "category": "productivity", "source": "./desk" },
+    { "name": "djinn", "description": "Multi-agent code review relay: /djinn:review, brief, dispatch, status, view.", "category": "quality", "source": "./marketplace-plugins/djinn" }
+  ]
+}

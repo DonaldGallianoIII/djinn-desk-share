@@ -1,0 +1,43 @@
+{
+  "//": "Test Bay config for djinn-desk itself. Rules: conventions/workflow/TEST-BAY.md. Any key starting with // is a comment.",
+  "version": 1,
+
+  "// static_checks": "What a lane runs instead of tests: a syntax check of every desk script and every Python hook and adapter. node --check reads one file and treats the rest as argv, so each file gets its own call.",
+  "static_checks": [
+    "find desk -name '*.mjs' -not -path '*/node_modules/*' | sort | while read -r f; do node --check \"$f\" || exit 1; done",
+    "find desk/static -name '*.js' | sort | while read -r f; do node --check \"$f\" || exit 1; done",
+    "python3 -m py_compile claude/hooks/*.py desk/bay/adapters/*.py"
+  ],
+
+  "// groups": "node: each tests/*.test.mjs file is one test. py: the unittest files under pytest, which pytest_bay needs (with coverage.py); uv supplies both without touching the system Python.",
+  "groups": {
+    "node": { "command": "node --test {tests}", "adapter": "node", "paths": ["tests/*.test.mjs"] },
+    "py": { "command": "uv run --no-project --quiet --with pytest --with coverage python -m pytest -q -p pytest_bay {tests}", "adapter": "pytest", "paths": ["tests/test_*.py"] }
+  },
+
+  "setup": null,
+
+  "// global_inputs": "desk/package.json sets the module type every desk script loads under; install.py is what the Python tests drive and spawn.",
+  "global_inputs": {
+    "desk/package.json": ["node"],
+    "install.py": ["py"]
+  },
+
+  "age_check": { "days": 30, "max_share": 0.02 },
+  "guard": { "max_share": 0.6 },
+
+  "// runners": "local for this repo. The ssh runner's host is machine-specific, so it lives in the git-ignored .djinn/bay.local.json, not here. gcp-spot max_dollars 0 means no spend: the estimate is always over budget, so bay run refuses it unless --dry-run.",
+  "runners": {
+    "local": { "slots": 4, "memory_max": "3G", "startup_minutes": 0 },
+    "gcp-spot": {
+      "machine_type": "c3d-highcpu-60",
+      "region": "us-central1",
+      "zone": "us-central1-a",
+      "slots": 60,
+      "hourly_usd": 0.6,
+      "max_dollars": 0,
+      "max_run_hours": 3,
+      "startup_minutes": 3
+    }
+  }
+}

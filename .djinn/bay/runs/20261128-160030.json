@@ -1,0 +1,83 @@
+{
+  "format": "bay-run/1",
+  "id": "20261128-160030",
+  "started_at": "2026-11-28T16:00:30.813Z",
+  "stopped_at": "2026-11-28T16:00:36.183Z",
+  "runner": "local",
+  "dry_run": false,
+  "base": {
+    "ref": "HEAD",
+    "commit": "986b6c6a66a2e218aedb5f7507a7b2bcc4c0e259"
+  },
+  "runner_record": {
+    "runner": "local",
+    "cap": "systemd",
+    "slots": 4,
+    "started_at": "2026-11-28T16:00:31.219Z",
+    "stopped_at": "2026-11-28T16:00:36.163Z",
+    "dollars": 0
+  },
+  "merge": null,
+  "targets": [
+    {
+      "id": "tip",
+      "kind": "tip",
+      "lane": null,
+      "ref": "HEAD",
+      "commit": "986b6c6a66a2e218aedb5f7507a7b2bcc4c0e259",
+      "selected": 2,
+      "skipped": 13,
+      "changed_files": [],
+      "counts": {
+        "pass": 2,
+        "fail": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "tests": [
+    {
+      "test": "tests/bay-cli.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 2182,
+      "reason": "failed_last_time",
+      "why": "failed last time (fail at 2026-11-28 15:48 UTC)",
+      "merge_failure": false,
+      "message": ""
+    },
+    {
+      "test": "tests/bay-runners.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 4659,
+      "reason": "failed_last_time",
+      "why": "failed last time (fail at 2026-11-28 15:48 UTC)",
+      "merge_failure": false,
+      "message": ""
+    }
+  ],
+  "totals": {
+    "known": 15,
+    "selected": 2,
+    "pass": 2,
+    "fail": 0,
+    "error": 0,
+    "skipped_results": 0,
+    "not_selected": 13,
+    "merge_failures": 0
+  },
+  "estimate": "local: 10 minutes on 4 slots, no charge the Desk can see",
+  "guard": {
+    "tripped": false,
+    "why": null,
+    "accepted_by": null
+  }
+}

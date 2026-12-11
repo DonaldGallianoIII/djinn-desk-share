@@ -1,0 +1,70 @@
+{
+  "format": "bay-run/1",
+  "id": "20261128-160317",
+  "started_at": "2026-11-28T16:03:17.749Z",
+  "stopped_at": "2026-11-28T16:03:21.961Z",
+  "runner": "local",
+  "dry_run": false,
+  "base": {
+    "ref": "HEAD",
+    "commit": "fffab447f2e7c50c851721b06628afbfc316ca89"
+  },
+  "runner_record": {
+    "runner": "local",
+    "cap": "systemd",
+    "slots": 4,
+    "started_at": "2026-11-28T16:03:18.113Z",
+    "stopped_at": "2026-11-28T16:03:21.935Z",
+    "dollars": 0
+  },
+  "merge": null,
+  "targets": [
+    {
+      "id": "tip",
+      "kind": "tip",
+      "lane": null,
+      "ref": "HEAD",
+      "commit": "fffab447f2e7c50c851721b06628afbfc316ca89",
+      "selected": 1,
+      "skipped": 14,
+      "changed_files": [],
+      "counts": {
+        "pass": 1,
+        "fail": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "tests": [
+    {
+      "test": "tests/bay-cli.test.mjs",
+      "group": "node",
+      "target": "tip",
+      "lane": null,
+      "kind": "tip",
+      "result": "pass",
+      "duration_ms": 3446,
+      "reason": "dep_changed",
+      "why": "dep changed: desk/bay/cli.mjs",
+      "merge_failure": false,
+      "message": ""
+    }
+  ],
+  "totals": {
+    "known": 15,
+    "selected": 1,
+    "pass": 1,
+    "fail": 0,
+    "error": 0,
+    "skipped_results": 0,
+    "not_selected": 14,
+    "merge_failures": 0
+  },
+  "estimate": "local: 0 minutes on 4 slots, no charge the Desk can see",
+  "guard": {
+    "tripped": false,
+    "why": null,
+    "accepted_by": null
+  }
+}
